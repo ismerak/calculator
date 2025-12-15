@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ម៉ាស៊ីនគិលេខសាមញ្ញ</title>
+    <style>
+      body {
+        height: 100vh;
+        flex-direction: column;
+        display: flex;
+        justify-content: center;
+        font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+        align-items: center;
+        background-color: rgb(234, 236, 236);
+      }
+      .cal {
+        box-shadow: 0px 5px 40px rgba(0, 0, 0, 0.201);
+        text-align: center;
+        background-color: rgb(255, 255, 255);
+        max-width: 350px;
+        max-height: 340px;
+        height: 100%;
+        width: 100%;
+      }
+      .title {
+        background: linear-gradient(rgb(223, 18, 18), rgb(115, 3, 3));
+        color: #ffff;
+        height: 70px;
+        font-size: 2.2rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      input {
+        font-size: 1.2rem;
+        height: 30px;
+        padding: 9px;
+        width: 90%;
+        margin-top: 20px;
+        outline: none;
+        border: 2px solid brown;
+      }
+      .btn {
+        margin: 20px auto;
+        width: 100%;
+        gap: 20px;
+        justify-content: center;
+        display: flex;
+      }
+      .btn button {
+        box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.434);
+        cursor: pointer;
+        width: 60px;
+        height: 60px;
+        border: none;
+        color: #ffff;
+        font-size: 2rem;
+        border-radius: 9px;
+        background: linear-gradient(red, brown);
+      }
+      .reset:active {
+        background-color: rgb(211, 15, 15);
+      }
+      .reset {
+        box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.384);
+        cursor: pointer;
+        background-color: red;
+        border: none;
+        color: #ffff;
+        padding: 10px 40px;
+        font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+        font-size: 1.5rem;
+        position: relative;
+        top: 30px;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 style="color: Red" id="result"></h1>
+    <div class="cal">
+      <div class="title">ម៉ាស៊ីនគិលេខសាមញ្ញៗ</div>
+      <input type="number" id="num1" /><br /><br />
+      <input type="number" id="num2" />
+      <div class="btn">
+        <button onclick="cla('+')">+</button>
+        <button onclick="cla('-')">-</button>
+        <button onclick="cla('*')">*</button>
+        <button onclick="cla('/')">/</button>
+      </div>
+      <button onclick="reset()" class="reset">សម្អាត</button>
+    </div>
+    <script>
+      function cla(op) {
+        let a = parseInt(document.getElementById("num1").value);
+        let b = parseInt(document.getElementById("num2").value);
+        let result;
+        if (op === "+") result = a + b;
+        else if (op === "-") result = a - b;
+        else if (op === "*") result = a * b;
+        else if (op == "/") {
+          if (b === 0) {
+            result = "មិនអាចចែកដោយ​ 0";
+          } else {
+            result = a / b;
+          }
+        }
+        document.getElementById("result").innerText = "ចម្លើយ ៖ " + result;
+      }
+      function reset() {
+        document.getElementById("num1").value = "";
+        document.getElementById("num2").value = "";
+        document.getElementById("result").innerText = "";
+      }
+    </script>
+  </body>
+</html>
